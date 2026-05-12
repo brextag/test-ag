@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modern Website</title>
+    <title>Why Arthur is a Dumbass - Cyberpunk Article</title>
     <style>
         * {
             margin: 0;
@@ -12,19 +12,22 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
+            font-family: 'Courier New', monospace;
+            line-height: 1.8;
+            background: #0a0e27;
+            color: #00ff88;
+            overflow-x: hidden;
         }
 
         header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: linear-gradient(135deg, #00ffff 0%, #00ff88 100%);
+            color: #0a0e27;
             padding: 1rem 0;
             position: sticky;
             top: 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
             z-index: 100;
+            border-bottom: 3px solid #00ff88;
         }
 
         nav {
@@ -39,6 +42,7 @@
         .logo {
             font-size: 1.5rem;
             font-weight: bold;
+            text-shadow: 0 0 10px #00ffff;
         }
 
         nav ul {
@@ -48,18 +52,20 @@
         }
 
         nav a {
-            color: white;
+            color: #0a0e27;
             text-decoration: none;
-            transition: opacity 0.3s;
+            transition: all 0.3s;
+            font-weight: 600;
         }
 
         nav a:hover {
-            opacity: 0.8;
+            color: #0a0e27;
+            text-shadow: 0 0 10px #00ff88;
         }
 
         .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f4d 100%);
+            color: #00ffff;
             padding: 6rem 2rem;
             text-align: center;
             min-height: 600px;
@@ -67,12 +73,46 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid #00ff88;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(0, 255, 136, 0.03),
+                    rgba(0, 255, 136, 0.03) 1px,
+                    transparent 1px,
+                    transparent 2px
+                );
+            pointer-events: none;
+            animation: scan 8s linear infinite;
+        }
+
+        @keyframes scan {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(10px);
+            }
         }
 
         .hero h1 {
             font-size: 3.5rem;
             margin-bottom: 1rem;
-            animation: slideIn 0.8s ease-out;
+            animation: glitch 0.8s ease-out;
+            text-shadow: 0 0 20px #00ffff, 0 0 40px #00ff88;
+            position: relative;
+            z-index: 1;
         }
 
         .hero p {
@@ -80,23 +120,44 @@
             margin-bottom: 2rem;
             max-width: 600px;
             animation: slideIn 0.8s ease-out 0.2s backwards;
+            text-shadow: 0 0 10px #00ff88;
+            position: relative;
+            z-index: 1;
         }
 
         .cta-button {
             display: inline-block;
-            background: white;
-            color: #667eea;
+            background: transparent;
+            color: #00ffff;
             padding: 0.8rem 2rem;
             border-radius: 5px;
+            border: 2px solid #00ffff;
             text-decoration: none;
             font-weight: 600;
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: all 0.3s;
             animation: slideIn 0.8s ease-out 0.4s backwards;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
         }
 
         .cta-button:hover {
             transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.8), inset 0 0 20px rgba(0, 255, 136, 0.3);
+            background: rgba(0, 255, 136, 0.1);
+            border-color: #00ff88;
+            color: #00ff88;
+        }
+
+        @keyframes glitch {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         @keyframes slideIn {
@@ -116,97 +177,108 @@
             padding: 0 2rem;
         }
 
-        .features {
+        .article-section {
             padding: 4rem 2rem;
-            background: #f9f9f9;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05) 0%, rgba(0, 255, 255, 0.05) 100%);
+            border-left: 4px solid #00ff88;
+            border-right: 4px solid #00ffff;
+            margin: 3rem 0;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
         }
 
-        .features h2 {
-            text-align: center;
+        .article-section h2 {
             font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: #333;
+            margin-bottom: 2rem;
+            color: #00ffff;
+            text-shadow: 0 0 15px #00ffff;
         }
 
-        .features-grid {
+        .article-section p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #00ff88;
+            line-height: 2;
+        }
+
+        .code-block {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 2rem 0;
+            border: 2px solid #00ffff;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            color: #00ff88;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .highlights {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 2rem;
+            margin: 3rem 0;
         }
 
-        .feature-card {
-            background: white;
+        .highlight-card {
+            background: rgba(0, 255, 136, 0.1);
             padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 5px;
+            border: 2px solid #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+            transition: all 0.3s;
         }
 
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.8);
+            background: rgba(0, 255, 136, 0.2);
         }
 
-        .feature-card h3 {
-            color: #667eea;
+        .highlight-card h3 {
+            color: #00ffff;
             margin-bottom: 1rem;
-            font-size: 1.5rem;
+            text-shadow: 0 0 10px #00ffff;
         }
 
-        .feature-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
+        .highlight-card p {
+            color: #00ff88;
         }
 
-        section {
-            padding: 4rem 2rem;
-        }
-
-        section h2 {
+        .meme-section {
             text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: #333;
-        }
-
-        .testimonials {
-            background: #f9f9f9;
-        }
-
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .testimonial {
-            background: white;
-            padding: 2rem;
+            padding: 3rem 2rem;
+            background: rgba(0, 255, 255, 0.1);
+            border: 3px solid #00ffff;
             border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            border-left: 4px solid #667eea;
+            margin: 3rem 0;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
         }
 
-        .testimonial p {
+        .meme-section h3 {
+            color: #00ffff;
             margin-bottom: 1rem;
+            font-size: 2rem;
+            text-shadow: 0 0 15px #00ffff;
+        }
+
+        .meme-section p {
+            color: #00ff88;
+            font-size: 1.2rem;
             font-style: italic;
-            color: #666;
-        }
-
-        .testimonial-author {
-            font-weight: 600;
-            color: #333;
         }
 
         footer {
-            background: #333;
-            color: white;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f4d 100%);
+            color: #00ff88;
             text-align: center;
             padding: 2rem;
+            border-top: 3px solid #00ff88;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
         }
 
         footer p {
             margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px #00ff88;
         }
 
         .social-links {
@@ -214,14 +286,23 @@
         }
 
         .social-links a {
-            color: white;
+            color: #00ffff;
             margin: 0 1rem;
             text-decoration: none;
-            transition: color 0.3s;
+            transition: all 0.3s;
+            text-shadow: 0 0 10px #00ffff;
         }
 
         .social-links a:hover {
-            color: #667eea;
+            color: #00ff88;
+            text-shadow: 0 0 20px #00ff88;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ffff, #00ff88, transparent);
+            margin: 3rem 0;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
         }
 
         @media (max-width: 768px) {
@@ -237,8 +318,12 @@
                 font-size: 1rem;
             }
 
-            section h2 {
+            .article-section h2 {
                 font-size: 2rem;
+            }
+
+            .meme-section h3 {
+                font-size: 1.5rem;
             }
         }
     </style>
@@ -246,82 +331,131 @@
 <body>
     <header>
         <nav>
-            <div class="logo">YourBrand</div>
+            <div class="logo">⚡ ARTHUR.exe ⚡</div>
             <ul>
-                <li><a href="#features">Features</a></li>
-                <li><a href="#testimonials">Testimonials</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#why">Why?</a></li>
+                <li><a href="#evidence">Evidence</a></li>
+                <li><a href="#meme">The Meme</a></li>
             </ul>
         </nav>
     </header>
 
     <section class="hero">
-        <h1>Welcome to Your Modern Website</h1>
-        <p>Build something amazing with clean, modern design and responsive layouts</p>
-        <a href="#features" class="cta-button">Get Started</a>
+        <h1>WHY ARTHUR IS A DUMBASS</h1>
+        <p>A comprehensive cyberpunk analysis of the internet's favorite meme</p>
+        <a href="#why" class="cta-button">ENTER THE MATRIX</a>
     </section>
 
-    <section class="features" id="features">
-        <div class="container">
-            <h2>Why Choose Us?</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">⚡</div>
-                    <h3>Lightning Fast</h3>
-                    <p>Optimized performance to ensure your users have the best experience possible.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📱</div>
-                    <h3>Fully Responsive</h3>
-                    <p>Works perfectly on all devices, from mobile phones to desktop computers.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🎨</div>
-                    <h3>Beautiful Design</h3>
-                    <p>Modern aesthetics combined with excellent user interface principles.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <div class="container">
+        <div class="divider"></div>
 
-    <section class="testimonials" id="testimonials">
-        <div class="container">
-            <h2>What Our Users Say</h2>
-            <div class="testimonials-grid">
-                <div class="testimonial">
-                    <p>"This website transformed our business completely. Highly recommended!"</p>
-                    <div class="testimonial-author">- Sarah Johnson</div>
-                </div>
-                <div class="testimonial">
-                    <p>"Amazing experience working with this team. Everything exceeded expectations."</p>
-                    <div class="testimonial-author">- Michael Chen</div>
-                </div>
-                <div class="testimonial">
-                    <p>"Professional, modern, and exactly what we needed. Great value!"</p>
-                    <div class="testimonial-author">- Emma Williams</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact">
-        <div class="container">
-            <h2>Get In Touch</h2>
-            <p style="text-align: center; max-width: 600px; margin: 0 auto; color: #666;">
-                Have a project in mind? We'd love to hear from you. Contact us today and let's create something amazing together.
+        <section class="article-section" id="why">
+            <h2>> THE ORIGIN PROTOCOL</h2>
+            <p>
+                In the vast digital landscape of internet culture, few memes have achieved the legendary status of the "Arthur Fist" moment. Born from the PBS animated series, this legendary frame captured Arthur D.W. Read in a moment of pure, unadulterated frustration—fist clenched, teeth gritted, ready to unleash chaos upon the universe.
             </p>
-            <div style="text-align: center; margin-top: 2rem;">
-                <a href="mailto:contact@example.com" class="cta-button">Send Email</a>
+            <p>
+                But here's where it gets interesting, fellow digital wanderers. The meme's evolution transformed Arthur into something more: a universal symbol of dumbassery, of that moment when you realize you've done something monumentally stupid. It's the digital equivalent of face-palming so hard you create a shockwave.
+            </p>
+            <p>
+                The brilliance? Arthur's expression is so perfectly, genuinely angry that it transcends generations. Millennials, Gen Z, even that one cool Boomer—they all feel the Arthur energy.
+            </p>
+        </section>
+
+        <div class="divider"></div>
+
+        <section class="article-section" id="evidence">
+            <h2>> EVIDENCE COMPILATION</h2>
+            
+            <div class="highlights">
+                <div class="highlight-card">
+                    <h3>🎬 THE MOMENT</h3>
+                    <p>
+                        That ONE frame where Arthur realizes D.W. has crossed the line. Pure, unfiltered rage. The animation captures what we all feel when someone does something profoundly dumb.
+                    </p>
+                </div>
+                <div class="highlight-card">
+                    <h3>💾 THE MEME</h3>
+                    <p>
+                        Applied to literally any situation where someone (often yourself) commits a monumentally stupid act. Text above: the dumb action. Image: Arthur's clenched fist. Perfection.
+                    </p>
+                </div>
+                <div class="highlight-card">
+                    <h3>🌐 THE CULTURE</h3>
+                    <p>
+                        From Reddit to Twitter to TikTok, Arthur represents the collective frustration of humanity with its own stupidity. It's beautiful, really.
+                    </p>
+                </div>
             </div>
+
+            <div class="code-block">
+                > RUN DUMBASS_PROTOCOL.exe<br>
+                > INJECT arthur_fist_energy INTO situation<br>
+                > EMIT frustrated_noises.wav<br>
+                > ACHIEVE meme_transcendence = TRUE<br>
+                [████████████████████] 100% COMPLETE
+            </div>
+
+            <p>
+                The evidence is overwhelming. Arthur isn't just a character—he's a phenomenon. A digital deity of frustration. When you post that image, you're not just making a joke; you're channeling centuries of collective human frustration into a single, perfectly clenched fist.
+            </p>
+        </section>
+
+        <div class="divider"></div>
+
+        <section class="article-section">
+            <h2>> CASE STUDIES IN DUMBASSERY</h2>
+            <p>
+                Consider these scenarios where Arthur's energy perfectly captures the vibe:
+            </p>
+            <ul style="color: #00ff88; margin-left: 2rem; margin-bottom: 1.5rem;">
+                <li style="margin-bottom: 0.5rem;">→ When you spend 30 minutes debugging code only to realize you forgot a semicolon</li>
+                <li style="margin-bottom: 0.5rem;">→ When you reply-all to an email thread by accident</li>
+                <li style="margin-bottom: 0.5rem;">→ When you realize the WiFi password was right there the whole time</li>
+                <li style="margin-bottom: 0.5rem;">→ When you try to unlock your door with your car key</li>
+                <li style="margin-bottom: 0.5rem;">→ When someone asks "did you try turning it off and on again?" and it works</li>
+            </ul>
+            <p>
+                In every instance, Arthur is there. Silent. Witnessing. Judging with that perfectly clenched fist.
+            </p>
+        </section>
+
+        <div class="divider"></div>
+
+        <div class="meme-section" id="meme">
+            <h3>⚡ THE ETERNAL TRUTH ⚡</h3>
+            <p>
+                "Arthur is a dumbass because we're all dumbasses."<br>
+                <span style="color: #00ffff; text-shadow: 0 0 10px #00ffff;">— The Internet, probably</span>
+            </p>
         </div>
-    </section>
+
+        <div class="divider"></div>
+
+        <section class="article-section">
+            <h2>> CONCLUSION: THE DUMBASS SINGULARITY</h2>
+            <p>
+                In conclusion, Arthur isn't a dumbass because of any one specific moment. Arthur IS the dumbass because he represents all of us—every stupid decision, every facepalm moment, every "wait, what was I thinking?" instance in human history.
+            </p>
+            <p>
+                That clenched fist? That's not just anger. That's enlightenment. That's the recognition that we're all pretty stupid sometimes, and that's okay. The internet found in Arthur a perfect mirror of our collective stupidity, and we've never been the same.
+            </p>
+            <p style="text-align: center; font-size: 1.3rem; margin-top: 2rem;">
+                So here's to Arthur. Here's to dumbassery. Here's to the meme that transcends time itself.
+            </p>
+            <p style="text-align: center; color: #00ffff; text-shadow: 0 0 10px #00ffff; font-size: 1.2rem;">
+                ⚡ IN ARTHUR WE TRUST ⚡
+            </p>
+        </section>
+    </div>
 
     <footer>
-        <p>&copy; 2026 Your Brand. All rights reserved.</p>
+        <p>&copy; 2026 ARTHUR.exe | All Dumbasses Reserved</p>
+        <p>Powered by pure meme energy and cyberpunk vibes</p>
         <div class="social-links">
             <a href="#">Twitter</a>
-            <a href="#">LinkedIn</a>
-            <a href="#">GitHub</a>
+            <a href="#">Reddit</a>
+            <a href="#">The Meme Archive</a>
         </div>
     </footer>
 </body>
